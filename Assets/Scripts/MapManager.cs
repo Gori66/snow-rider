@@ -4,11 +4,19 @@ using UnityEngine;
 public class MapManager : MonoBehaviour
 {
     public GameObject chunkPrefab;
-    public float baseScrollSpeed = 15f;
     public int maxChunksOnScreen = 5;
     public float chunkLength = 50f;
     public PlayerController player;
+    public bool isScrolling = false; // wird vom TitleScreenManager auf true gesetzt
 
+    [Header("Geschwindigkeit")]
+    public float startSpeed = 15f;          // Startgeschwindigkeit
+    public float maxSpeed = 40f;            // Obergrenze
+    public float accelerationPerSecond = 0.3f; // Wie viel schneller pro Sekunde
+
+    // Aktuelle Basisgeschwindigkeit (wird vom PlayerController gelesen)
+    public float baseScrollSpeed { get; private set; }
+    
     private List<GameObject> activeChunks = new List<GameObject>();
     private float spawnZ = 0f;
 
@@ -16,6 +24,8 @@ public class MapManager : MonoBehaviour
 
     void Start()
     {
+        baseScrollSpeed = startSpeed;
+
         // Erste Chunks zum Start generieren
         for (int i = 0; i < maxChunksOnScreen; i++)
         {
@@ -25,6 +35,11 @@ public class MapManager : MonoBehaviour
 
     void Update()
     {
+        if(!isScrolling) return;
+        
+        // Mit der Zeit schneller werden, bis maxSpeed erreicht ist
+        baseScrollSpeed = Mathf.MoveTowards(baseScrollSpeed, maxSpeed, accelerationPerSecond * Time.deltaTime);
+
         // Effektive Geschwindigkeit basierend auf dem Einlenk-Winkel berechnen
         float angleRad = player.currentRotationY * Mathf.Deg2Rad;
         CurrentScrollSpeed = baseScrollSpeed * Mathf.Cos(angleRad);
@@ -53,11 +68,7 @@ public class MapManager : MonoBehaviour
         if (activeChunks.Count > 0)
         {
             // Setze den neuen Chunk direkt an das Ende des am weitesten entfernten Chunks
-            float highestZ = -999f;
-            foreach (var c in activeChunks)
-            {
-                if (c.transform.position.z > highestZ) highestZ = c.transform.position.z;
-            }
+            float highestZ = activeChunks[activeChunks.Count - 1].transform.position.z;
             spawnPos = new Vector3(0, 0, highestZ + chunkLength);
         }
 

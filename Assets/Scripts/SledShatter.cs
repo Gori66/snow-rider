@@ -10,7 +10,7 @@ public class SledShatter : MonoBehaviour
 
     void Start()
     {
-        // Für jedes Kind-Fragment: Rigidbody + Collider hinzufügen und Explosion anwenden
+        // Für jedes Kind-Fragment Explosion anwenden
         foreach (Transform fragment in transform)
         {
             Rigidbody rb = fragment.gameObject.GetComponent<Rigidbody>();

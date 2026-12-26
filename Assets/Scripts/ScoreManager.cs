@@ -3,8 +3,6 @@ using TMPro;
 
 public class ScoreManager : MonoBehaviour
 {
-    public static ScoreManager Instance { get; private set; }
-
     [Header("UI Referenz")]
     public TextMeshProUGUI scoreText;
 
@@ -33,7 +31,21 @@ public class ScoreManager : MonoBehaviour
 
     public void StopScore()
     {
+        if (!isRunning) return;
         isRunning = false;
+
+        // Letzten Score und Highscore speichern
+        int finalScore = GetFinalScore();
+        PlayerPrefs.SetInt("LastScore", finalScore);
+
+        if (finalScore > PlayerPrefs.GetInt("HighScore", 0))
+        {
+            PlayerPrefs.SetInt("HighScore", finalScore);
+        }
+
+        PlayerPrefs.SetInt("Plays", PlayerPrefs.GetInt("Plays", 0) + 1);
+        
+        PlayerPrefs.Save();
     }
 
     public int GetFinalScore()

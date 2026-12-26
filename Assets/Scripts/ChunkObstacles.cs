@@ -46,7 +46,7 @@ public class ChunkObstacles : MonoBehaviour
 
             // Instanziieren als Kindelement des Chunks, damit es sich mitbewegt
             GameObject obstacle = Instantiate(prefabToSpawn, transform);
-            obstacle.transform.localPosition = localSpawnPos;
+            obstacle.transform.localPosition = new Vector3(localSpawnPos.x, prefabToSpawn.transform.position.y, localSpawnPos.z);
         }
     }
 

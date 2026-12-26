@@ -247,10 +247,10 @@ MonoBehaviour:
   - {fileID: 7350622617864625755, guid: b386933da58dfd045b003a24d35f1c41, type: 3}
   - {fileID: 7467969200497076090, guid: ed4b21830a275044ca942a0f549aa359, type: 3}
   - {fileID: 16149282422146876, guid: 6b94678f3ad8b71499b1c4073117cf9a, type: 3}
-  - {fileID: 5985582046476059735, guid: 385edfcfcdc00bb4b8ab910e2fd0b0aa, type: 3}
+  - {fileID: 2012959528163420384, guid: 42d4dad9a2e8da646847e5d0e51523f3, type: 3}
   - {fileID: 4417556168461931439, guid: dacb4eba443f46742ba198546cbe792b, type: 3}
   - {fileID: 7231741503794124640, guid: 6a7c08610516f6448866959c09f5e6f1, type: 3}
-  numberOfObstacles: 15
+  numberOfObstacles: 20
   roadWidth: 11
   chunkLength: 50
   minDistanceBetweenObstacles: 5
